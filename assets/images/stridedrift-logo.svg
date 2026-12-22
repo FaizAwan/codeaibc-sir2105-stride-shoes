@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <!-- StrideDrift Aerodynamic Speed-Wing Mark -->
+  <g fill="#111111">
+    <!-- Upper forward drift blade -->
+    <path d="M8 29.5L46.5 11C49.2 9.7 51.6 12.6 49.4 14.7L24.8 33.4C21.9 35.6 18.2 36.2 14.7 35.1L7.8 32.9C6.1 32.3 6.2 30.3 8 29.5Z"/>
+    <!-- Lower velocity stride ribbon -->
+    <path d="M13.5 41.2L41.8 25.4C43.7 24.3 45.5 26.7 43.9 28.2L26.5 43.9C23.6 46.5 19.5 47.2 15.9 45.8L13.1 44.7C11.4 44 11.7 42.2 13.5 41.2Z"/>
+    <!-- Precision speed dot / motion accent -->
+    <polygon points="48.5,18.5 57.5,14 54.2,20.2 45.2,24.7"/>
+  </g>
+  <!-- Crisp Geometric Wordmark -->
+  <text x="66" y="38" fill="#111111" font-family="Anton, Impact, 'Arial Narrow', sans-serif" font-size="30" letter-spacing="2.2">STRIDE</text>
+  <text x="155" y="38" fill="#111111" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="300" font-style="italic" letter-spacing="2.5">DRIFT</text>
+</svg>
