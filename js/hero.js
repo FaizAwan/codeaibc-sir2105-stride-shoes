@@ -25,3 +25,11 @@ return{init,goTo:i=>{apply(i,true);restart()},next:()=>{apply((cur+1)%STATES.len
 
 /* Price guard: verified hero prices always shown with the shoe name. */
 (function(){var map={'1997 Green':'Rs. 9,999','Flash Tan':'Rs. 4,999','Flash Black':'Rs. 4,999','Flash Green':'Rs. 4,999'};function fix(){var n=document.getElementById('heroShoeName'),p=document.getElementById('heroShoePrice');if(!n||!p)return;for(var k in map){if(n.textContent.indexOf(k)>-1&&p.textContent!==map[k])p.textContent=map[k]}}setInterval(fix,400);fix()})();
+
+/* Keep panel at hero right edge even if app re-renders it into the stage. */
+(function(){var n=0;var iv=setInterval(function(){var h=document.getElementById('hero'),r=document.querySelector('.hero-right');if(h&&r&&r.parentElement!==h)h.appendChild(r);if(++n>40)clearInterval(iv)},300)})();
+
+/* Never show the previous shoe while the next one loads: fade out on src change, fade in on load. */
+(function(){function bind(){var img=document.getElementById('heroShoeImg');if(!img)return setTimeout(bind,300);new MutationObserver(function(){var s=img.getAttribute('src');if(!s)return;img.style.opacity='0';var t=new Image();var show=function(){if(img.getAttribute('src')===s)img.style.opacity='1'};t.onload=show;t.onerror=show;t.src=s;setTimeout(show,3000)}).observe(img,{attributes:true,attributeFilter:['src']})}bind()})();
+
+(function(){function bind(){var img=document.getElementById('heroShoeImg');if(!img)return setTimeout(bind,300);new MutationObserver(function(){var s=img.getAttribute('src');if(!s)return;img.style.setProperty('opacity','0','important');var t=new Image();var show=function(){if(img.getAttribute('src')===s)img.style.setProperty('opacity','1','important')};t.onload=show;t.onerror=show;t.src=s;setTimeout(show,3000)}).observe(img,{attributes:true,attributeFilter:['src']})}bind()})();
