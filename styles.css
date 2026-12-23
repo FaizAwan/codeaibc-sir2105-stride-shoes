@@ -54,3 +54,6 @@
 .hero-shoe{height:auto!important;object-fit:contain!important;max-height:560px!important;animation:none!important}
 .hero-shoe.is-out{opacity:0!important;transform:rotate(-18deg) translateY(14px) scale(.97)!important;animation:none!important}
 .hero-shoe.is-fallback.is-out{transform:rotate(-10deg) translateY(14px) scale(.97)!important}
+
+#heroShoeImg{height:auto!important;max-height:none!important;object-fit:contain!important;width:min(560px,100%)!important;aspect-ratio:auto!important}
+.hero-center{overflow:visible!important;height:auto!important}
