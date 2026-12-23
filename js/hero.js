@@ -113,13 +113,17 @@ window.SD_HERO = (() => {
 
 /* Featured Collection poster slider.
    Posters are SVG wrappers (assets/poster-N.svg) embedding an external
-   webp via <image href> + <image xlink:href>. Both <img> and <object>
-   load the SVG as a separate document, where the server policy blocks
-   the external image — so the poster appeared black/blank live.
-   Definitive fix: fetch each .svg as TEXT and inject it as an INLINE
-   <svg> inside the slide. Inline SVG runs in the page's own context,
-   so its <image> loads the webp normally. An <object> placeholder is
-   kept first and replaced once the fetch succeeds. */
+   webp via <image href> + <image xlink:href>. Separate SVG documents
+   (<img>/<object>) are blocked by the server policy, so the poster must
+   be INLINE. Strategy (posters can NEVER be blank):
+   1. Try fetching assets/poster-N.svg as text and inject the parsed
+      <svg> inline (page context, external <image> loads normally).
+   2. On ANY fetch/parse failure, immediately build the identical inline
+      SVG in JS with createElementNS (same viewBox, same webp URL in
+      href + xlink:href) — a pure client-side fallback with no network
+      dependency on the .svg file.
+   The <object> placeholder is always removed; the inline svg carries
+   class="ps-poster" (front layer, contain, uncropped, centered). */
 (() => {
   'use strict';
   const grid = document.querySelector('.hero-grid');
@@ -128,12 +132,17 @@ window.SD_HERO = (() => {
   if (grid && stage) grid.appendChild(stage);
   if (grid && right) grid.appendChild(right);
 
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const XLINK_NS = 'http://www.w3.org/1999/xlink';
+  const UPLOAD_PREFIX = 'https://codeaibc.commandercity.org/uploads/109/';
+
+  /* [svgFile, label, price, search term, viewBox w, viewBox h, webp file] */
   const POSTERS = [
-    ['assets/poster-1.svg', 'MSD3 Brand New Berlin', 'Rs. 8,999', 'MSD3'],
-    ['assets/poster-2.svg', 'Flash Tan Deluxe', 'Rs. 4,999', 'Flash Tan'],
-    ['assets/poster-3.svg', 'White JK2319', 'Rs. 8,999', 'JK2319'],
-    ['assets/poster-4.svg', 'Clark Mustard Buff Leather', 'Rs. 5,999', 'Clark Mustard'],
-    ['assets/poster-5.svg', '1997 Grey Imported', 'Rs. 9,999', '1997 Grey']
+    ['assets/poster-1.svg', 'MSD3 Brand New Berlin', 'Rs. 8,999', 'MSD3', 1280, 1920, '13bc4464cb686a149509.webp'],
+    ['assets/poster-2.svg', 'Flash Tan Deluxe', 'Rs. 4,999', 'Flash Tan', 1280, 1920, 'e18f7c7bc4b076dc90d0.webp'],
+    ['assets/poster-3.svg', 'White JK2319', 'Rs. 8,999', 'JK2319', 1280, 1920, '432ead09fb6332b5e8c3.webp'],
+    ['assets/poster-4.svg', 'Clark Mustard Buff Leather', 'Rs. 5,999', 'Clark Mustard', 1280, 1808, 'a304502ec8f4c24cdf18.webp'],
+    ['assets/poster-5.svg', '1997 Grey Imported', 'Rs. 9,999', '1997 Grey', 1200, 1776, '79a252442aecf18cdaab.webp']
   ];
 
   const sec = document.createElement('section');
@@ -175,11 +184,44 @@ window.SD_HERO = (() => {
     autoTimer = setInterval(() => go(index + 1), 3000);
   }
 
-  /* Fetch the .svg file as text and inject it as an inline <svg> so the
-     wrapped external webp loads in the page context (no document-level
-     blocking). Falls back to the <object> placeholder on any failure. */
-  function inlinePoster(slide, src, label) {
-    fetch(src, { cache: 'no-cache' })
+  /* Client-side fallback: build the same inline SVG the .svg file would
+     give us — createElementNS, correct viewBox, webp in href + xlink:href.
+     No network dependency: posters can never be blank. */
+  function buildFallbackSvg(p) {
+    const webpUrl = UPLOAD_PREFIX + p[6];
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('xmlns', SVG_NS);
+    svg.setAttribute('xmlns:xlink', XLINK_NS);
+    svg.setAttribute('viewBox', '0 0 ' + p[4] + ' ' + p[5]);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.setAttribute('width', '100%');
+    svg.setAttribute('height', '100%');
+    svg.setAttribute('class', 'ps-poster');
+    svg.setAttribute('data-poster-src', p[0]);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', p[1]);
+    svg.style.pointerEvents = 'none';
+
+    const image = document.createElementNS(SVG_NS, 'image');
+    image.setAttribute('width', String(p[4]));
+    image.setAttribute('height', String(p[5]));
+    image.setAttribute('href', webpUrl);
+    image.setAttributeNS(XLINK_NS, 'xlink:href', webpUrl);
+    svg.appendChild(image);
+    return svg;
+  }
+
+  function mountPoster(slide, svg) {
+    const old = slide.querySelector('object');
+    if (old) old.remove();
+    const prev = slide.querySelector('svg.ps-poster');
+    if (prev) prev.remove();
+    slide.appendChild(svg);
+  }
+
+  /* Try the .svg file first; on ANY failure use the JS-built fallback. */
+  function inlinePoster(slide, p) {
+    fetch(p[0], { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.text();
@@ -187,22 +229,24 @@ window.SD_HERO = (() => {
       .then((text) => {
         const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
         const svg = doc.documentElement;
-        if (!svg || svg.nodeName.toLowerCase() !== 'svg') throw new Error('bad svg');
+        if (!svg || svg.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) {
+          throw new Error('bad svg');
+        }
         // Fill the slide, contain (meet), never cropped, centered.
         svg.setAttribute('width', '100%');
         svg.setAttribute('height', '100%');
         svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
         svg.setAttribute('class', 'ps-poster');
+        svg.setAttribute('data-poster-src', p[0]);
         svg.setAttribute('role', 'img');
-        svg.setAttribute('aria-label', label);
+        svg.setAttribute('aria-label', p[1]);
         svg.style.pointerEvents = 'none'; // slide click / swipe still work
-        const placeholder = slide.querySelector('object');
-        if (placeholder) placeholder.remove();
-        slide.appendChild(svg);
+        mountPoster(slide, svg);
       })
-      .catch((err) => {
-        // Keep the <object> placeholder; log without hiding the error.
-        console.warn('Poster inline load failed for ' + src, err);
+      .catch(() => {
+        // Fetch or parse failed (server blocks/fails the .svg request):
+        // immediately build the identical inline SVG in JS — never blank.
+        mountPoster(slide, buildFallbackSvg(p));
       });
   }
 
@@ -210,16 +254,7 @@ window.SD_HERO = (() => {
     const slide = document.createElement('div');
     slide.className = 'ps-slide';
 
-    // Initial placeholder (replaced by the inline <svg> on fetch success).
-    const placeholder = document.createElement('object');
-    placeholder.type = 'image/svg+xml';
-    placeholder.data = p[0];
-    placeholder.setAttribute('aria-label', p[1]);
-    placeholder.setAttribute('role', 'img');
-    placeholder.style.pointerEvents = 'none';
-    slide.appendChild(placeholder);
-
-    inlinePoster(slide, p[0], p[1]);
+    inlinePoster(slide, p);
 
     slide.onclick = () => {
       const q = document.getElementById('searchInput');
