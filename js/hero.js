@@ -1,6 +1,7 @@
 /* StrideDrift — color-shifting hero: 4 shoe states, auto-advance, dot jump.
-   Images live at assets/images/shoe1..4.png; falls back to the catalog photo
-   until the cutout PNGs are attached. */
+   Uses ONLY transparent cutout PNGs at assets/images/shoe1..4.png.
+   No catalog-photo fallback: if a cutout is missing, the image hides
+   (never a white rectangle). */
 
 window.SD_HERO = (() => {
   'use strict';
@@ -8,10 +9,10 @@ window.SD_HERO = (() => {
   const $ = (id) => document.getElementById(id);
 
   const STATES = [
-    { color: 'var(--c-teal)',   id: 'sd-102', img: 'assets/images/shoe1.png', fallback: 'https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.31.10-PM.jpeg' },
-    { color: 'var(--c-orange)', id: 'sd-120', img: 'assets/images/shoe2.png', fallback: 'https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.21.47-PM.jpeg' },
-    { color: 'var(--c-pink)',   id: 'sd-118', img: 'assets/images/shoe3.png', fallback: 'https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.24.49-PM-1.jpeg' },
-    { color: 'var(--c-green)',  id: 'sd-119', img: 'assets/images/shoe4.png', fallback: 'https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.25.51-PM.jpeg' }
+    { color: 'var(--c-teal)',   id: 'sd-102', img: 'assets/images/shoe1.png' },
+    { color: 'var(--c-orange)', id: 'sd-120', img: 'assets/images/shoe2.png' },
+    { color: 'var(--c-pink)',   id: 'sd-118', img: 'assets/images/shoe3.png' },
+    { color: 'var(--c-green)',  id: 'sd-119', img: 'assets/images/shoe4.png' }
   ];
   const INTERVAL = 2600;
   let current = 0;
@@ -27,12 +28,18 @@ window.SD_HERO = (() => {
     const product = productFor(state);
     const hero = $('hero');
     const img = $('heroShoeImg');
+    if (!hero || !img) return;
 
     hero.style.setProperty('--hero-bg', state.color);
 
     const swap = () => {
+      img.onerror = () => {
+        // Cutout PNG not uploaded yet: hide the shoe, never show a white box.
+        img.onerror = null;
+        img.style.display = 'none';
+      };
+      img.style.display = '';
       img.src = state.img;
-      img.onerror = () => { img.onerror = null; img.src = state.fallback; };
       img.alt = product ? product.name : 'Featured StrideDrift shoe';
       img.classList.remove('is-out');
       img.classList.add('is-in');
@@ -49,8 +56,10 @@ window.SD_HERO = (() => {
     }
 
     if (product) {
-      $('heroShoeName').textContent = product.name;
-      $('heroShoePrice').textContent = S.formatPrice(product.pricePkr);
+      const nameEl = $('heroShoeName');
+      const priceEl = $('heroShoePrice');
+      if (nameEl) nameEl.textContent = product.name;
+      if (priceEl) priceEl.textContent = S.formatPrice(product.pricePkr);
     }
 
     document.querySelectorAll('.hero-dot').forEach((d) =>
@@ -69,20 +78,26 @@ window.SD_HERO = (() => {
   }
 
   function bindEvents() {
-    $('heroDots').addEventListener('click', (e) => {
-      const dot = e.target.closest('.hero-dot');
-      if (!dot) return;
-      applyState(Number(dot.dataset.state), true);
-      restartTimer();
-    });
-    $('heroSizes').addEventListener('click', (e) => {
-      const b = e.target.closest('.hero-size');
-      if (!b) return;
-      S.state.heroSize = b.dataset.size;
-      document.querySelectorAll('.hero-size').forEach((x) =>
-        x.classList.toggle('active', x === b));
-      S.toast(`Size EU ${b.dataset.size} selected — we will pre-select it at checkout.`);
-    });
+    const dots = $('heroDots');
+    if (dots) {
+      dots.addEventListener('click', (e) => {
+        const dot = e.target.closest('.hero-dot');
+        if (!dot) return;
+        applyState(Number(dot.dataset.state), true);
+        restartTimer();
+      });
+    }
+    const sizes = $('heroSizes');
+    if (sizes) {
+      sizes.addEventListener('click', (e) => {
+        const b = e.target.closest('.hero-size');
+        if (!b) return;
+        S.state.heroSize = b.dataset.size;
+        document.querySelectorAll('.hero-size').forEach((x) =>
+          x.classList.toggle('active', x === b));
+        S.toast(`Size EU ${b.dataset.size} selected — we will pre-select it at checkout.`);
+      });
+    }
   }
 
   function init() {

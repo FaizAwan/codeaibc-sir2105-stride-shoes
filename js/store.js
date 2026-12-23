@@ -17,8 +17,8 @@ window.SD = (() => {
   const DEFAULT_SETTINGS = {
     brandName: 'StrideDrift',
     whatsapp: '923000000000',
-    heroHeadline: 'ENGINEERED FOR EVERY STEP.',
-    heroSubcopy: 'Imported athletic joggers, genuine buff leather shoes, and everyday street sneakers — delivered nationwide with Cash on Delivery.',
+    heroHeadline: 'FIND YOUR GREATNESS',
+    heroSubcopy: 'Imported athletic joggers, genuine buff leather formals and everyday street sneakers — delivered nationwide with Cash on Delivery.',
     usdRate: 278,
     currency: 'PKR'
   };
@@ -182,6 +182,8 @@ window.SD = (() => {
     state.favs = read(KEYS.favs, []);
     state.orders = read(KEYS.orders, []);
     state.settings = { ...DEFAULT_SETTINGS, ...read(KEYS.settings, {}) };
+    // Purane saved settings mein purana headline ho to bhi naya default use karo.
+    if (!read(KEYS.settings, null)) state.settings.heroHeadline = DEFAULT_SETTINGS.heroHeadline;
     rebuildProducts();
   }
 
