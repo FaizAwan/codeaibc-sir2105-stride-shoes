@@ -16,7 +16,8 @@ window.SD = (() => {
 
   const DEFAULT_SETTINGS = {
     brandName: 'StrideDrift',
-    whatsapp: '923000000000',
+    whatsapp: '923012481127',
+    email: 'aibcsuleman2105@gmail.com',
     heroHeadline: 'FIND YOUR GREATNESS',
     heroSubcopy: 'Imported athletic joggers, genuine buff leather formals and everyday street sneakers — delivered nationwide with Cash on Delivery.',
     usdRate: 278,
