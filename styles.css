@@ -293,21 +293,28 @@ a { color: inherit; text-decoration: none; }
 /* Toast */
 .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 400; background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600; max-width: min(92vw, 480px); text-align: center; }
 
-/* Poster / featured slider */
-.poster-slider { background: #101216; color: #fff; padding: 44px 0 52px; text-align: center; }
-.poster-slider h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); letter-spacing: 0.04em; margin-bottom: 22px; text-transform: uppercase; }
+/* Poster / featured slider — poster image is the FRONT layer:
+   no overlay/gradient/blur/opacity above it; contain, uncropped, centered. */
+.poster-slider { position: relative; background: #101216; color: #fff; padding: 44px 0 52px; text-align: center; z-index: 0; }
+.poster-slider h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); letter-spacing: 0.04em; margin-bottom: 22px; text-transform: uppercase; position: relative; z-index: 1; }
 .ps-wrap { position: relative; max-width: 1100px; margin: 0 auto; padding: 0 56px; }
-.ps-viewport { overflow: hidden; border-radius: 20px; background: #171a20; }
+/* Viewport backdrop stays BEHIND the poster image */
+.ps-viewport { position: relative; overflow: hidden; border-radius: 20px; background: #171a20; z-index: 1; }
 .ps-track { display: flex; transition: transform 0.65s ease; }
-.ps-slide { min-width: 100%; display: flex; align-items: center; justify-content: center; background: #171a20; cursor: pointer; opacity: 1; visibility: visible; }
-.ps-slide img { display: block; height: 76vh; max-height: 820px; width: 100%; object-fit: contain; background: #171a20; opacity: 1; }
-.ps-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #111; font-size: 24px; z-index: 3; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+/* Inactive slides are clipped by the viewport overflow — never peeking */
+.ps-slide { min-width: 100%; display: flex; align-items: center; justify-content: center; background: #171a20; cursor: pointer; opacity: 1; visibility: visible; position: relative; z-index: 1; }
+/* Poster image layer: fully IN FRONT, clear and sharp, uncropped, centered */
+.ps-slide img { position: relative; z-index: 2; display: block; height: 76vh; max-height: 820px; width: 100%; object-fit: contain; object-position: center; background: transparent; opacity: 1; filter: none; pointer-events: auto; }
+/* No pseudo-element overlay on the poster */
+.ps-slide img::after, .ps-slide::after, .ps-viewport::after { content: none; }
+/* Arrows and dots stay clickable ABOVE the image */
+.ps-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #111; font-size: 24px; z-index: 5; pointer-events: auto; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
 .ps-prev { left: 6px; }
 .ps-next { right: 6px; }
-.ps-dots { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
-.ps-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
+.ps-dots { position: relative; display: flex; gap: 10px; justify-content: center; margin-top: 18px; z-index: 5; pointer-events: auto; }
+.ps-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); pointer-events: auto; }
 .ps-dot.active { background: #fff; transform: scale(1.25); }
-.ps-caption { margin-top: 12px; font-weight: 600; }
+.ps-caption { position: relative; margin-top: 12px; font-weight: 600; z-index: 1; }
 
 /* Responsive */
 @media (max-width: 1024px) {
