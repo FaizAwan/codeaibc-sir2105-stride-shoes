@@ -25,3 +25,4 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 .hero-right{position:absolute!important;right:4px;top:10px;width:205px;z-index:40!important}.hero-shoe{width:min(470px,88%)!important}.hero-stage{min-height:520px}.hero-speckles{justify-content:flex-start!important;padding-left:2%}
 
+.hero-shoe{max-height:480px!important;object-fit:contain!important}
