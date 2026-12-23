@@ -27,3 +27,5 @@
 
 .hero-shoe{max-height:480px!important;object-fit:contain!important}
 .hero-shoe{width:min(430px,86%)!important;max-height:460px!important;transform:rotate(-18deg) translate(-30px,36px)}
+.hero-shoe{width:min(660px,118%)!important;max-height:none!important;transform:rotate(-18deg) translate(-70px,54px)}
+
