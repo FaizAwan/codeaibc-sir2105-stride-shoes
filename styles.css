@@ -50,3 +50,7 @@
 @media(max-width:1150px){.hero-right{position:relative!important;right:auto!important;top:auto!important;transform:none!important;width:auto!important}}
 
 .hero-shoe.is-fallback{-webkit-mask-image:radial-gradient(ellipse 60% 74% at 50% 50%,#000 54%,transparent 80%);mask-image:radial-gradient(ellipse 60% 74% at 50% 50%,#000 54%,transparent 80%);max-width:440px!important;transform:rotate(-10deg)!important}
+
+.hero-shoe{height:auto!important;object-fit:contain!important;max-height:560px!important;animation:none!important}
+.hero-shoe.is-out{opacity:0!important;transform:rotate(-18deg) translateY(14px) scale(.97)!important;animation:none!important}
+.hero-shoe.is-fallback.is-out{transform:rotate(-10deg) translateY(14px) scale(.97)!important}
