@@ -9,10 +9,10 @@ window.SD_HERO = (() => {
   const $ = (id) => document.getElementById(id);
 
   const STATES = [
-    { color: 'var(--c-teal)',   id: 'sd-102', img: 'assets/images/shoe1.png' },
-    { color: 'var(--c-orange)', id: 'sd-120', img: 'assets/images/shoe2.png' },
-    { color: 'var(--c-pink)',   id: 'sd-118', img: 'assets/images/shoe3.png' },
-    { color: 'var(--c-green)',  id: 'sd-119', img: 'assets/images/shoe4.png' }
+    { color: 'var(--c-teal)',   id: 'sd-102', img: 'https://codeaibc.commandercity.org/uploads/109/fce557d31084cae96f2d.png' },
+    { color: 'var(--c-orange)', id: 'sd-120', img: 'https://codeaibc.commandercity.org/uploads/109/f88dc13b8610cf0bf88d.png' },
+    { color: 'var(--c-pink)',   id: 'sd-118', img: 'https://codeaibc.commandercity.org/uploads/109/08e5c67a52ef9a5fd978.png' },
+    { color: 'var(--c-green)',  id: 'sd-119', img: 'https://codeaibc.commandercity.org/uploads/109/ef5080377448a0150c95.png' }
   ];
   const INTERVAL = 2600;
   let current = 0;
