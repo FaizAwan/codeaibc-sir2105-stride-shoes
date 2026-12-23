@@ -383,3 +383,7 @@ a { color: inherit; text-decoration: none; }
 .hero-bottom{grid-column:1/4!important;grid-row:2!important}
 .hero-shoe{width:540px!important;max-width:94%!important;z-index:30!important;opacity:1!important}
 @media(max-width:900px){.hero-left{order:1!important}.hero-stage{order:2!important;min-height:440px!important}.hero-right{order:3!important}.hero-bottom{order:4!important}.hero-shoe{width:480px!important;max-width:96%!important}}
+
+.poster-slider,.ps-slide,.ps-slide>img{opacity:1!important;visibility:visible!important;transform:none}
+.ps-track{transition:transform.65s}
+.ps-slide>img{display:block!important}
