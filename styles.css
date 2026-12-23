@@ -29,3 +29,19 @@
 .hero-shoe{width:min(430px,86%)!important;max-height:460px!important;transform:rotate(-18deg) translate(-30px,36px)}
 .hero-shoe{width:min(660px,118%)!important;max-height:none!important;transform:rotate(-18deg) translate(-70px,54px)}
 
+
+/* Hero fix: controls in a right-side panel, never over the shoe; smooth transform/opacity only */
+.hero-grid{grid-template-columns:minmax(290px,.95fr) minmax(0,600px) 252px!important;max-width:1500px!important;gap:26px!important;align-items:center!important}
+.hero-center{min-width:0!important}
+.hero-shoe{width:100%!important;max-width:540px!important;max-height:none!important;margin:0 auto!important;display:block!important;transform:rotate(-18deg)!important;transition:opacity .25s ease,transform .45s cubic-bezier(.2,.9,.3,1.15)!important;will-change:transform,opacity}
+.hero-shoe.is-fallback{mix-blend-mode:multiply;filter:none!important;transform:rotate(-8deg)!important;max-width:500px!important}
+.hero-stripes{gap:44px!important}.hero-stripes i{width:56px!important}
+.hero-right{position:relative!important;right:auto!important;top:auto!important;width:auto!important;grid-column:3!important;grid-row:1!important;z-index:6!important;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:22px!important;gap:20px!important;align-self:center!important}
+.hero-nav{flex-wrap:wrap!important}.hero-order-btn{width:100%!important}
+.category-rows,.catalog-section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(max-width:1150px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}.hero-right{grid-column:1/-1!important;grid-row:2!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}.hero-order-btn{width:auto!important}.hero-shoe{max-width:470px!important}}
+@media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}.hero-right{grid-column:1!important;grid-row:auto!important}.hero-shoe{max-width:92vw!important}}
+
+.hero{isolation:isolate}.hero-center{isolation:auto!important;z-index:auto!important}.hero-stripes{z-index:0}.hero-shoe{z-index:2}.category-rows,.catalog-section{content-visibility:visible}
+
+.hero-shoe.is-fallback{-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 58%,transparent 86%);mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 58%,transparent 86%);transform:rotate(-6deg)!important;max-width:470px!important}
