@@ -20,3 +20,6 @@ function initPosters(){const track=$('psTrack')||document.querySelector('.poster
 function init(){if(started)return;started=true;initHero();initPosters()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 return{init,goTo:i=>{apply(i,true);restart()},next:()=>{apply((cur+1)%STATES.length,true);restart()}}})();
+
+/* Move control panel out of the shoe stage so it sits at the hero's right edge, clear of the shoe. */
+(function(){function move(){var h=document.getElementById('hero'),r=document.querySelector('.hero-right');if(h&&r&&r.parentElement!==h)h.appendChild(r)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',move);else move()})();
