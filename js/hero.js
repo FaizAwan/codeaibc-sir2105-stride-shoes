@@ -110,98 +110,155 @@ window.SD_HERO = (() => {
 
   return { init };
 })();
+
 /* Featured Collection poster slider.
-   Posters are SVG wrappers (assets/poster-N.svg) that embed an external
-   webp via <image href>. An <img> tag would block that external reference
-   (SVG-in-img security), so each slide renders an <object type="image/svg+xml">
-   instead — objects allow external resources. pointer-events:none on the
-   object keeps slide click + swipe working. */
+   Posters are SVG wrappers (assets/poster-N.svg) embedding an external
+   webp via <image href> + <image xlink:href>. Both <img> and <object>
+   load the SVG as a separate document, where the server policy blocks
+   the external image — so the poster appeared black/blank live.
+   Definitive fix: fetch each .svg as TEXT and inject it as an INLINE
+   <svg> inside the slide. Inline SVG runs in the page's own context,
+   so its <image> loads the webp normally. An <object> placeholder is
+   kept first and replaced once the fetch succeeds. */
 (() => {
-  window._g = document.querySelector('.hero-grid');
-  window._s = document.querySelector('.hero-stage');
-  window._r = document.querySelector('.hero-right');
-  if (_g && _s) _g.appendChild(_s);
-  if (_g && _r) _g.appendChild(_r);
-  window._P = [
+  'use strict';
+  const grid = document.querySelector('.hero-grid');
+  const stage = document.querySelector('.hero-stage');
+  const right = document.querySelector('.hero-right');
+  if (grid && stage) grid.appendChild(stage);
+  if (grid && right) grid.appendChild(right);
+
+  const POSTERS = [
     ['assets/poster-1.svg', 'MSD3 Brand New Berlin', 'Rs. 8,999', 'MSD3'],
     ['assets/poster-2.svg', 'Flash Tan Deluxe', 'Rs. 4,999', 'Flash Tan'],
     ['assets/poster-3.svg', 'White JK2319', 'Rs. 8,999', 'JK2319'],
     ['assets/poster-4.svg', 'Clark Mustard Buff Leather', 'Rs. 5,999', 'Clark Mustard'],
     ['assets/poster-5.svg', '1997 Grey Imported', 'Rs. 9,999', '1997 Grey']
   ];
-  window._sec = document.createElement('section');
-  _sec.className = 'poster-slider';
-  window._h = document.createElement('h2');
-  _h.textContent = 'Featured Collection';
-  _sec.appendChild(_h);
-  window._w = document.createElement('div');
-  _w.className = 'ps-wrap';
-  window._v = document.createElement('div');
-  _v.className = 'ps-viewport';
-  window._t = document.createElement('div');
-  _t.className = 'ps-track';
-  _v.appendChild(_t);
-  _w.appendChild(_v);
-  _sec.appendChild(_w);
-  window._cap = document.createElement('div');
-  _cap.className = 'ps-caption';
-  _sec.appendChild(_cap);
-  window._dots = document.createElement('div');
-  _dots.className = 'ps-dots';
-  _sec.appendChild(_dots);
-  window._hero = document.getElementById('hero');
-  _hero.after(_sec);
-  window._i = 0;
-  window._timer = null;
-  window._go = (n) => {
-    _i = (n + 5) % 5;
-    _t.style.transform = 'translateX(-' + (_i * 100) + '%)';
-    _cap.textContent = _P[_i][1] + ' - ' + _P[_i][2];
-    [..._dots.children].forEach((d, k) => d.classList.toggle('active', k === _i));
-    clearInterval(_timer);
-    _timer = setInterval(() => _go(_i + 1), 3000);
-  };
-  _P.forEach((p, k) => {
-    window._d = document.createElement('div');
-    _d.className = 'ps-slide';
-    // <object> instead of <img>: SVG loaded via <img> blocks external <image href>.
-    window._obj = document.createElement('object');
-    _obj.type = 'image/svg+xml';
-    _obj.data = p[0];
-    _obj.setAttribute('aria-label', p[1]);
-    _obj.setAttribute('role', 'img');
-    _obj.style.pointerEvents = 'none'; // slide click / swipe still reach the slide
-    _d.appendChild(_obj);
-    _d.onclick = () => {
-      window._q = document.getElementById('searchInput');
-      if (_q) {
-        _q.value = p[3];
-        _q.dispatchEvent(new window.Event('input', { bubbles: true }));
+
+  const sec = document.createElement('section');
+  sec.className = 'poster-slider';
+  const head = document.createElement('h2');
+  head.textContent = 'Featured Collection';
+  sec.appendChild(head);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'ps-wrap';
+  const viewport = document.createElement('div');
+  viewport.className = 'ps-viewport';
+  const track = document.createElement('div');
+  track.className = 'ps-track';
+  viewport.appendChild(track);
+  wrap.appendChild(viewport);
+  sec.appendChild(wrap);
+
+  const caption = document.createElement('div');
+  caption.className = 'ps-caption';
+  sec.appendChild(caption);
+
+  const dots = document.createElement('div');
+  dots.className = 'ps-dots';
+  sec.appendChild(dots);
+
+  const hero = document.getElementById('hero');
+  if (hero) hero.after(sec);
+
+  let index = 0;
+  let autoTimer = null;
+
+  function go(n) {
+    index = (n + POSTERS.length) % POSTERS.length;
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    caption.textContent = POSTERS[index][1] + ' - ' + POSTERS[index][2];
+    Array.from(dots.children).forEach((d, k) => d.classList.toggle('active', k === index));
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => go(index + 1), 3000);
+  }
+
+  /* Fetch the .svg file as text and inject it as an inline <svg> so the
+     wrapped external webp loads in the page context (no document-level
+     blocking). Falls back to the <object> placeholder on any failure. */
+  function inlinePoster(slide, src, label) {
+    fetch(src, { cache: 'no-cache' })
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then((text) => {
+        const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+        const svg = doc.documentElement;
+        if (!svg || svg.nodeName.toLowerCase() !== 'svg') throw new Error('bad svg');
+        // Fill the slide, contain (meet), never cropped, centered.
+        svg.setAttribute('width', '100%');
+        svg.setAttribute('height', '100%');
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        svg.setAttribute('class', 'ps-poster');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', label);
+        svg.style.pointerEvents = 'none'; // slide click / swipe still work
+        const placeholder = slide.querySelector('object');
+        if (placeholder) placeholder.remove();
+        slide.appendChild(svg);
+      })
+      .catch((err) => {
+        // Keep the <object> placeholder; log without hiding the error.
+        console.warn('Poster inline load failed for ' + src, err);
+      });
+  }
+
+  POSTERS.forEach((p, k) => {
+    const slide = document.createElement('div');
+    slide.className = 'ps-slide';
+
+    // Initial placeholder (replaced by the inline <svg> on fetch success).
+    const placeholder = document.createElement('object');
+    placeholder.type = 'image/svg+xml';
+    placeholder.data = p[0];
+    placeholder.setAttribute('aria-label', p[1]);
+    placeholder.setAttribute('role', 'img');
+    placeholder.style.pointerEvents = 'none';
+    slide.appendChild(placeholder);
+
+    inlinePoster(slide, p[0], p[1]);
+
+    slide.onclick = () => {
+      const q = document.getElementById('searchInput');
+      if (q) {
+        q.value = p[3];
+        q.dispatchEvent(new window.Event('input', { bubbles: true }));
       }
-      window._all = [...document.querySelectorAll('h2')].find((e) => e.textContent.includes('All'));
-      if (_all) _all.scrollIntoView({ behavior: 'smooth' });
+      const all = Array.from(document.querySelectorAll('h2')).find((e) => e.textContent.includes('All'));
+      if (all) all.scrollIntoView({ behavior: 'smooth' });
     };
-    _t.appendChild(_d);
-    window._dot = document.createElement('button');
-    _dot.className = 'ps-dot';
-    _dot.onclick = () => _go(k);
-    _dots.appendChild(_dot);
+    track.appendChild(slide);
+
+    const dot = document.createElement('button');
+    dot.className = 'ps-dot';
+    dot.setAttribute('aria-label', 'Go to poster ' + (k + 1));
+    dot.onclick = () => go(k);
+    dots.appendChild(dot);
   });
-  window._prev = document.createElement('button');
-  _prev.className = 'ps-arrow ps-prev';
-  _prev.textContent = '‹';
-  _prev.onclick = () => _go(_i - 1);
-  _w.appendChild(_prev);
-  window._next = document.createElement('button');
-  _next.className = 'ps-arrow ps-next';
-  _next.textContent = '›';
-  _next.onclick = () => _go(_i + 1);
-  _w.appendChild(_next);
-  window._x = 0;
-  _v.addEventListener('touchstart', (e) => _x = e.touches[0].clientX);
-  _v.addEventListener('touchend', (e) => {
-    window._dx = e.changedTouches[0].clientX - _x;
-    if (Math.abs(_dx) > 40) _go(_i + (_dx < 0 ? 1 : -1));
+
+  const prev = document.createElement('button');
+  prev.className = 'ps-arrow ps-prev';
+  prev.textContent = '‹';
+  prev.setAttribute('aria-label', 'Previous poster');
+  prev.onclick = () => go(index - 1);
+  wrap.appendChild(prev);
+
+  const next = document.createElement('button');
+  next.className = 'ps-arrow ps-next';
+  next.textContent = '›';
+  next.setAttribute('aria-label', 'Next poster');
+  next.onclick = () => go(index + 1);
+  wrap.appendChild(next);
+
+  let touchX = 0;
+  viewport.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
   });
-  _go(0);
+
+  go(0);
 })();
