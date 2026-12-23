@@ -12,278 +12,234 @@
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
-  <!-- Top Utility Bar -->
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <div class="utility-left">
-        <span class="utility-badge">Official Online Footwear Partner</span>
-      </div>
-      <div class="utility-right">
-        <button class="utility-link" id="currencyToggleBtn" title="Switch Currency">Currency: <strong id="currencyLabel">PKR</strong></button>
-        <span class="utility-sep" aria-hidden="true">|</span>
-        <button class="utility-link" id="openGuideModalBtn">Seller Launch Guide</button>
-        <span class="utility-sep" aria-hidden="true">|</span>
-        <button class="utility-link utility-admin-link" id="topAdminBtn">Seller Admin Panel</button>
-      </div>
-    </div>
+  <!-- Announcement bar -->
+  <div class="announce-bar">
+    <p class="announce-text"><strong>FREE DELIVERY</strong> on orders above Rs. 8,000 &bull; Cash on Delivery nationwide &bull; Code <strong>DRIFT10</strong> = 10% off</p>
+    <button class="announce-currency" id="currencyToggleBtn" title="Switch currency">Currency: <strong id="currencyLabel">PKR</strong></button>
   </div>
 
-  <!-- Sticky Main Navigation -->
+  <!-- Sticky header -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#top" class="brand-logo" id="brandLogoLink" aria-label="StrideDrift Home">
-        <img src="assets/images/stridedrift-favicon.svg" alt="StrideDrift Crest" class="brand-crest-img" />
-        <span class="brand-wordmark" id="brandNameDisplay">STRIDEDRIFT</span>
+      <a href="#hero" class="brand-logo" aria-label="StrideDrift Home">
+        <img src="assets/images/stridedrift-favicon.svg" alt="StrideDrift crest" class="brand-crest-img" />
+        <span class="brand-wordmark">STRIDEDRIFT</span>
       </a>
 
+      <div class="search-pill">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search shoes..." aria-label="Search shoes" />
+      </div>
+
       <nav class="main-nav" aria-label="Primary">
-        <button class="nav-link active" data-filter="All">New &amp; Featured</button>
+        <button class="nav-link active" data-filter="All">Home</button>
         <button class="nav-link" data-filter="Joggers">Joggers</button>
-        <button class="nav-link" data-filter="Leather Shoes">Leather Shoes</button>
+        <button class="nav-link" data-filter="Leather Shoes">Leather</button>
         <button class="nav-link" data-filter="Sneakers">Sneakers</button>
-        <button class="nav-link" data-filter="Sale">Sale Deals</button>
+        <button class="nav-link" data-goto="footer">Contact</button>
       </nav>
 
-      <div class="header-actions">
-        <div class="search-pill">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="searchInput" placeholder="Search shoes..." aria-label="Search shoes" />
-        </div>
-
-        <button class="icon-btn" id="openAdminHeaderBtn" title="Upload Shoes &amp; Manage Store" aria-label="Seller Admin">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-            <path d="M12 5v14M5 12h14"></path>
-          </svg>
-        </button>
-
-        <button class="icon-btn" id="favoritesBtn" title="Saved Favorites" aria-label="Favorites">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <span class="badge hidden" id="favCount">0</span>
-        </button>
-
-        <button class="icon-btn" id="cartBtn" title="Shopping Bag" aria-label="Shopping Bag">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="badge hidden" id="cartCount">0</span>
-        </button>
-      </div>
+      <button class="icon-btn" id="cartBtn" title="Shopping Bag" aria-label="Shopping Bag">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="badge hidden" id="cartCount">0</span>
+      </button>
     </div>
   </header>
 
-  <!-- Promo Banner Ribbon -->
-  <div class="promo-ribbon">
-    <p id="promoText"><strong>FREE DELIVERY</strong> on orders above Rs. 8,000 &bull; Cash on Delivery &amp; 7-Day Size Exchange &bull; Use code <strong>DRIFT10</strong> for 10% off</p>
-  </div>
-
-  <!-- Main Storefront -->
-  <main id="top">
-    <!-- Hero Editorial Section -->
-    <section class="hero-section hero-showcase">
-      <div class="hero-showcase-inner container">
-        <div class="hero-copy">
-          <span class="hero-kicker">2026 OFFICIAL COLLECTION &bull; 20 STYLES IN STOCK</span>
-          <h1 class="hero-title" id="heroHeadline">ENGINEERED FOR EVERY STEP.</h1>
-          <p class="hero-subtitle" id="heroSubcopy">Imported athletic joggers, genuine buff leather shoes, and everyday street sneakers — delivered nationwide with Cash on Delivery.</p>
-          <div class="hero-cta-group">
-            <a href="#catalog" class="btn btn-white">Shop All 20 Shoes</a>
-            <button class="btn btn-outline-white" id="heroUploadBtn">+ Upload Your Shoes</button>
-          </div>
-        </div>
-        <div class="hero-real-grid" aria-label="Featured Real Footwear">
-          <button class="hero-shoe-tile hero-tile-main" data-hero-product="sd-101">
-            <img src="https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.32.22-PM-2.jpeg" alt="1997 Beige Imported joggers, side profile" />
-            <div class="hero-tile-caption">
-              <span>1997 Beige Imported</span>
-              <strong>Rs. 9,999</strong>
-            </div>
-          </button>
-          <div class="hero-tile-stack">
-            <button class="hero-shoe-tile" data-hero-product="sd-108">
-              <img src="https://justwear.com.pk/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-20-at-8.00.04-PM.jpeg" alt="6001 Clark Camel Buff leather shoes" />
-              <div class="hero-tile-caption">
-                <span>6001 Camel Buff Leather</span>
-                <strong>Rs. 5,999</strong>
-              </div>
-            </button>
-            <button class="hero-shoe-tile" data-hero-product="sd-118">
-              <img src="https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.24.49-PM-1.jpeg" alt="Flash Black Deluxe sneakers" />
-              <div class="hero-tile-caption">
-                <span>Flash Black Deluxe</span>
-                <strong>Rs. 4,999</strong>
-              </div>
-            </button>
-          </div>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <a href="#hero" class="hero-brand" aria-label="StrideDrift Home">
+          <img src="assets/images/stridedrift-favicon.svg" alt="" class="hero-brand-img" />
+          <span>STRIDEDRIFT</span>
+        </a>
+        <h1 class="hero-title">FIND YOUR<br />GREATNESS</h1>
+        <p class="hero-sub">Imported athletic joggers, genuine buff leather formals and everyday street sneakers — delivered nationwide with Cash on Delivery.</p>
+        <div class="hero-product-line">
+          <span class="hero-product-name" id="heroShoeName">1997 Green Imported</span>
+          <strong class="hero-product-price" id="heroShoePrice">Rs. 9,999</strong>
         </div>
       </div>
-    </section>
 
-    <!-- Value Props Strip -->
-    <section class="trust-strip">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <span class="trust-title">Direct Factory Pricing</span>
-          <span class="trust-desc">Authentic quality directly from our footwear partner</span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-title">Cash on Delivery &amp; WhatsApp</span>
-          <span class="trust-desc">Fast nationwide shipping with open-parcel inspection</span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-title">Amazon &amp; Shopify Ready</span>
-          <span class="trust-desc">Upload once in Seller Admin &amp; export marketplace CSVs</span>
-        </div>
+      <div class="hero-stage" aria-hidden="false">
+        <div class="hero-stripes"><i></i><i></i><i></i></div>
+        <div class="hero-speckles" aria-hidden="true"></div>
+        <img id="heroShoeImg" class="hero-shoe" src="assets/images/shoe1.png" alt="Featured StrideDrift shoe" />
+        <div class="hero-shadow" aria-hidden="true"></div>
       </div>
-    </section>
 
-    <!-- Catalog & Interactive Filter Section -->
-    <section class="catalog-section" id="catalog">
-      <div class="container">
-        <div class="catalog-header">
-          <div>
-            <h2 class="section-heading" id="catalogHeading">Featured Footwear <span class="product-count" id="productCount">(0)</span></h2>
-            <p class="section-sub">Click any shoe to choose sizes, inspect specs, or order instantly.</p>
-          </div>
-          <div class="catalog-controls">
-            <div class="filter-pills" id="categoryPills">
-              <button class="pill active" data-cat="All">All</button>
-              <button class="pill" data-cat="Joggers">Joggers</button>
-              <button class="pill" data-cat="Leather Shoes">Leather Shoes</button>
-              <button class="pill" data-cat="Sneakers">Sneakers</button>
-              <button class="pill" data-cat="Sale">On Sale</button>
-              <button class="pill" data-cat="Favorites">Saved</button>
-            </div>
-            <select id="sortSelect" class="sort-select" aria-label="Sort products">
-              <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="newest">Newest Arrivals</option>
-            </select>
+      <div class="hero-right">
+        <nav class="hero-nav" aria-label="Hero">
+          <button data-goto="hero">Home</button>
+          <button data-goto="catalog">Products</button>
+          <button data-goto="footer">Contact</button>
+        </nav>
+        <button class="btn btn-white hero-order-btn" id="heroOrderBtn">Place order</button>
+
+        <div class="hero-block">
+          <span class="hero-block-label">Choose Your Color</span>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero shoe color">
+            <button class="hero-dot active" data-state="0" style="--dot: var(--c-teal)" aria-label="Teal — 1997 Green Imported"></button>
+            <button class="hero-dot" data-state="1" style="--dot: var(--c-orange)" aria-label="Orange — Flash Tan Deluxe"></button>
+            <button class="hero-dot" data-state="2" style="--dot: var(--c-pink)" aria-label="Pink — Flash Black Deluxe"></button>
+            <button class="hero-dot" data-state="3" style="--dot: var(--c-green)" aria-label="Green — Flash Green Deluxe"></button>
           </div>
         </div>
 
-        <div class="size-filter-bar" id="sizeFilterBar" aria-label="Filter by EU shoe size">
-          <span class="size-filter-label">Filter by Size (EU):</span>
-          <button class="size-pill active" data-size-filter="All">All Sizes</button>
-          <button class="size-pill" data-size-filter="40">EU 40</button>
-          <button class="size-pill" data-size-filter="41">EU 41</button>
-          <button class="size-pill" data-size-filter="42">EU 42</button>
-          <button class="size-pill" data-size-filter="43">EU 43</button>
-          <button class="size-pill" data-size-filter="44">EU 44</button>
-          <button class="size-pill" data-size-filter="45">EU 45</button>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-
-        <div class="empty-state hidden" id="emptyState">
-          <h3>No shoes match your filter</h3>
-          <p>Try clearing your search or upload a new pair from the Seller Admin Panel.</p>
-          <button class="btn btn-dark" id="resetFiltersBtn">Show All Shoes</button>
+        <div class="hero-block">
+          <span class="hero-block-label">Choose your size</span>
+          <div class="hero-sizes" id="heroSizes" aria-label="Quick size pick">
+            <button class="hero-size" data-size="41">41</button>
+            <button class="hero-size" data-size="42">42</button>
+            <button class="hero-size" data-size="43">43</button>
+            <button class="hero-size" data-size="44">44</button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Editorial Split Banner -->
-    <section class="editorial-section">
-      <div class="container">
-        <h2 class="section-heading">Shop by Style</h2>
-        <div class="editorial-grid">
-          <article class="editorial-card" data-jump-cat="Joggers">
-            <img src="https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.32.22-PM-2.jpeg" alt="Imported athletic joggers" loading="lazy" />
-            <div class="editorial-card-body">
-              <span class="editorial-tag">Imported Styles</span>
-              <h3>Athletic Joggers</h3>
-              <button class="btn btn-white btn-sm">Shop Joggers</button>
-            </div>
-          </article>
-          <article class="editorial-card" data-jump-cat="Leather Shoes">
-            <img src="https://justwear.com.pk/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-20-at-8.00.04-PM.jpeg" alt="Genuine buff leather shoes" loading="lazy" />
-            <div class="editorial-card-body">
-              <span class="editorial-tag">Genuine Leather Pairs</span>
-              <h3>Formal &amp; Buff Leather</h3>
-              <button class="btn btn-white btn-sm">Shop Leather</button>
-            </div>
-          </article>
-          <article class="editorial-card" data-jump-cat="Sneakers">
-            <img src="https://justwear.com.pk/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-05-at-6.24.49-PM-1.jpeg" alt="Flash Deluxe sneakers" loading="lazy" />
-            <div class="editorial-card-body">
-              <span class="editorial-tag">Everyday Streetwear</span>
-              <h3>Flash Deluxe Sneakers</h3>
-              <button class="btn btn-white btn-sm">Shop Sneakers</button>
-            </div>
-          </article>
-        </div>
+    <div class="hero-bottom">
+      <div class="hero-social" aria-label="Social links">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 8h3V5h-3a4 4 0 0 0-4 4v3H8v3h3v6h3v-6h3l1-3h-4V9a1 1 0 0 1 1-1z"/></svg>
+        </a>
+        <a href="https://wa.me/923000000000" target="_blank" rel="noopener" aria-label="WhatsApp" id="heroWaLink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 3 2.5 5 5.5 5.5l1-1.5-2-1-1 .5c-.8-.6-1.4-1.2-2-2l.5-1-1-2z"/></svg>
+        </a>
       </div>
-    </section>
+      <div class="hero-bottom-center">
+        <button class="btn btn-white btn-sm" data-goto="catalog">Products</button>
+        <button class="btn btn-ghost btn-sm" data-goto="footer">Contact</button>
+        <span class="hero-caption">Choose your size</span>
+      </div>
+      <button class="btn btn-white btn-sm" id="heroSeeAllBtn">See all products</button>
+    </div>
+  </section>
 
-    <!-- Seller Quick-Start Banner -->
-    <section class="seller-banner">
-      <div class="container seller-banner-inner">
+  <!-- Feature strip -->
+  <section class="feature-strip">
+    <div class="container feature-grid">
+      <div class="feature-item">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+        <div><strong>Fast Delivery</strong><span>Nationwide shipping in 2–4 working days</span></div>
+      </div>
+      <div class="feature-item">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+        <div><strong>Easy Payment</strong><span>Cash on Delivery — pay when the parcel arrives</span></div>
+      </div>
+      <div class="feature-item">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div><strong>Order Tracking &amp; Help</strong><span>WhatsApp updates and 7-day size exchange</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category rows (dynamic) -->
+  <section class="category-rows" id="categoryRows">
+    <div class="container" id="categoryRowsInner"><!-- rendered by js/app.js --></div>
+  </section>
+
+  <!-- Full catalog -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="catalog-header">
         <div>
-          <span class="seller-kicker">BUILT FOR YOUR SHOE BUSINESS</span>
-          <h2>Upload Your Friend's Shoes &amp; Export to Amazon / Shopify in 1 Click</h2>
-          <p>Add real shoe photos, set your profit margin in PKR or USD, accept Cash on Delivery &amp; WhatsApp orders, and download ready-to-upload CSV catalogs for Amazon, Shopify, and Daraz.</p>
+          <h2 class="section-heading">All Products <span class="product-count" id="productCount">(0)</span></h2>
+          <p class="section-sub">Click any shoe to pick a size and order instantly.</p>
         </div>
-        <div class="seller-banner-actions">
-          <button class="btn btn-white" id="bannerAdminBtn">Open Seller Admin</button>
-          <button class="btn btn-outline-white" id="bannerExportBtn">Export Amazon CSV</button>
+        <div class="catalog-controls">
+          <div class="filter-pills" id="categoryPills">
+            <button class="pill active" data-cat="All">All</button>
+            <button class="pill" data-cat="Joggers">Joggers</button>
+            <button class="pill" data-cat="Leather Shoes">Leather Shoes</button>
+            <button class="pill" data-cat="Sneakers">Sneakers</button>
+            <button class="pill" data-cat="Sale">On Sale</button>
+            <button class="pill" data-cat="Favorites">Saved</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="newest">Newest Arrivals</option>
+          </select>
         </div>
       </div>
-    </section>
-  </main>
+
+      <div class="size-filter-bar" id="sizeFilterBar" aria-label="Filter by EU size">
+        <span class="size-filter-label">Size (EU):</span>
+        <button class="size-pill active" data-size-filter="All">All</button>
+        <button class="size-pill" data-size-filter="40">40</button>
+        <button class="size-pill" data-size-filter="41">41</button>
+        <button class="size-pill" data-size-filter="42">42</button>
+        <button class="size-pill" data-size-filter="43">43</button>
+        <button class="size-pill" data-size-filter="44">44</button>
+        <button class="size-pill" data-size-filter="45">45</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <h3>No shoes match your filter</h3>
+        <p>Try clearing your search or size filter.</p>
+        <button class="btn btn-dark" id="resetFiltersBtn">Show All Shoes</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="footer">
     <div class="container footer-grid">
       <div class="footer-col">
         <div class="footer-brand-lockup">
-          <span class="footer-crest-badge">
-            <img src="assets/images/stridedrift-favicon.svg" alt="StrideDrift Crest" class="footer-crest-img" />
-          </span>
-          <h4 id="footerBrandName">STRIDEDRIFT</h4>
+          <span class="footer-crest-badge"><img src="assets/images/stridedrift-favicon.svg" alt="" class="footer-crest-img" /></span>
+          <h4>STRIDEDRIFT</h4>
         </div>
-        <p class="footer-text">Performance &amp; lifestyle footwear designed for modern online retail. Built to scale across stridedrift.com, Amazon, Shopify, and Daraz.</p>
+        <p class="footer-text">Performance and lifestyle footwear for modern online retail — imported joggers, genuine leather formals and street sneakers.</p>
       </div>
       <div class="footer-col">
         <h5>Shop</h5>
         <ul>
           <li><a href="#catalog" data-footer-cat="All">All Footwear</a></li>
+          <li><a href="#catalog" data-footer-cat="Sale">Sale Deals</a></li>
+          <li><a href="#catalog" data-footer-cat="Favorites">Saved Shoes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
           <li><a href="#catalog" data-footer-cat="Joggers">Imported Joggers</a></li>
           <li><a href="#catalog" data-footer-cat="Leather Shoes">Leather Shoes</a></li>
-          <li><a href="#catalog" data-footer-cat="Sneakers">Deluxe Sneakers</a></li>
+          <li><a href="#catalog" data-footer-cat="Sneakers">Sneakers</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Seller Tools</h5>
+        <h5>Contact &amp; Policy</h5>
         <ul>
-          <li><button class="footer-link-btn" id="footerUploadBtn">Upload New Shoes</button></li>
-          <li><button class="footer-link-btn" id="footerCsvBtn">Amazon / Shopify CSV Export</button></li>
-          <li><button class="footer-link-btn" id="footerGuideBtn">Launch Checklist &amp; Guide</button></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Customer Support</h5>
-        <ul>
-          <li>Cash on Delivery Nationwide</li>
-          <li>7-Day Hassle-Free Size Exchange</li>
           <li id="footerWhatsappDisplay">WhatsApp Orders: +92 300 0000000</li>
+          <li><button class="footer-link-btn" data-info="shipping">Shipping Policy</button></li>
+          <li><button class="footer-link-btn" data-info="returns">Returns &amp; Exchange</button></li>
+          <li><button class="footer-link-btn" data-info="cod">Cash on Delivery</button></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; 2026 <span id="copyrightBrand">StrideDrift</span> Footwear. All rights reserved.</p>
-      <p class="footer-muted">Pro Tip: Customize brand name &amp; WhatsApp number inside Seller Admin &rarr; Settings.</p>
+      <p>&copy; 2026 StrideDrift Footwear. All rights reserved.</p>
+      <p class="footer-muted">Cash on Delivery nationwide &bull; 7-day size exchange</p>
     </div>
   </footer>
 
-  <!-- Product Detail Modal -->
+  <!-- ============ PRODUCT QUICK VIEW MODAL ============ -->
   <div class="modal-backdrop hidden" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
     <div class="modal-dialog product-modal">
       <button class="modal-close" id="closeProductModal" aria-label="Close">&times;</button>
@@ -296,18 +252,16 @@
           <div class="pd-thumbs" id="pdThumbs"></div>
         </div>
         <div class="pd-info">
-          <p class="pd-category" id="pdCategory">Men's Running Shoe</p>
+          <p class="pd-category" id="pdCategory">Men's Joggers</p>
           <h2 class="pd-title" id="pdTitle">Shoe Name</h2>
           <div class="pd-price-row">
             <span class="pd-price" id="pdPrice">Rs. 9,500</span>
             <span class="pd-compare hidden" id="pdCompare">Rs. 12,000</span>
-            <span class="pd-sku" id="pdSku">SKU: STR-001</span>
+            <span class="pd-sku" id="pdSku">SKU</span>
           </div>
 
           <div class="pd-block">
-            <div class="pd-label-row">
-              <span class="pd-label">Color: <strong id="pdSelectedColor">White</strong></span>
-            </div>
+            <div class="pd-label-row"><span class="pd-label">Color: <strong id="pdSelectedColor">—</strong></span></div>
             <div class="pd-colors" id="pdColors"></div>
           </div>
 
@@ -320,9 +274,19 @@
             <p class="form-error hidden" id="pdSizeError">Please select a size first.</p>
           </div>
 
+          <div class="pd-block pd-qty-block">
+            <span class="pd-label">Quantity</span>
+            <div class="qty-row">
+              <button class="qty-btn" id="pdQtyMinus" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-num" id="pdQty">1</span>
+              <button class="qty-btn" id="pdQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
           <div class="pd-actions">
             <button class="btn btn-dark btn-full" id="pdAddToBagBtn">Add to Bag</button>
-            <button class="btn btn-whatsapp btn-full" id="pdWhatsappBtn">Order Instantly on WhatsApp</button>
+            <button class="btn btn-dark btn-full" id="pdBuyNowBtn">Buy Now — Cash on Delivery</button>
+            <button class="btn btn-whatsapp btn-full" id="pdWhatsappBtn">Order via WhatsApp</button>
           </div>
 
           <div class="pd-description">
@@ -331,7 +295,7 @@
             <ul class="pd-specs">
               <li>Free delivery on qualifying orders &bull; Cash on Delivery available</li>
               <li>7-day easy size exchange guarantee</li>
-              <li>Original box packaging &amp; quality inspection before dispatch</li>
+              <li>Quality inspection before dispatch</li>
             </ul>
           </div>
         </div>
@@ -339,16 +303,14 @@
     </div>
   </div>
 
-  <!-- Shopping Bag Drawer -->
+  <!-- ============ CART DRAWER ============ -->
   <div class="drawer-backdrop hidden" id="cartDrawerBackdrop">
     <aside class="drawer cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
       <div class="drawer-header">
         <h2>Your Bag <span id="drawerBagCount">(0)</span></h2>
         <button class="modal-close static-close" id="closeCartDrawer" aria-label="Close">&times;</button>
       </div>
-
       <div class="drawer-body" id="cartItemsContainer"></div>
-
       <div class="drawer-footer" id="cartFooter">
         <div class="promo-row">
           <input type="text" id="promoCodeInput" placeholder="Promo code (try DRIFT10)" aria-label="Promo code" />
@@ -360,7 +322,6 @@
           <div class="summary-line"><span>Delivery</span><span id="cartShipping">Free</span></div>
           <div class="summary-line summary-total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
         </div>
-
         <div id="checkoutFormWrap" class="checkout-form hidden">
           <h4>Cash on Delivery Details</h4>
           <input type="text" id="coName" placeholder="Full Name *" required aria-label="Full name" />
@@ -370,13 +331,21 @@
           <button class="btn btn-dark btn-full" id="confirmOrderBtn">Place COD Order</button>
           <button class="btn btn-whatsapp btn-full" id="checkoutWhatsappBtn">Send Order on WhatsApp</button>
         </div>
-
         <button class="btn btn-dark btn-full" id="proceedCheckoutBtn">Proceed to Checkout</button>
       </div>
     </aside>
   </div>
 
-  <!-- Seller Admin Panel Modal -->
+  <!-- ============ INFO / POLICY MODAL ============ -->
+  <div class="modal-backdrop hidden" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-dialog info-modal">
+      <button class="modal-close" id="closeInfoModal" aria-label="Close">&times;</button>
+      <h2 id="infoTitle">Policy</h2>
+      <div id="infoBody" class="info-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ SELLER ADMIN PANEL (Ctrl+Shift+A) ============ -->
   <div class="modal-backdrop hidden" id="adminModalBackdrop" role="dialog" aria-modal="true" aria-label="Seller Admin Dashboard">
     <div class="modal-dialog admin-modal">
       <div class="admin-topbar">
@@ -386,7 +355,6 @@
         </div>
         <button class="modal-close static-close" id="closeAdminModal" aria-label="Close">&times;</button>
       </div>
-
       <div class="admin-tabs">
         <button class="admin-tab active" data-tab="upload">+ Upload Shoe</button>
         <button class="admin-tab" data-tab="inventory">Inventory (<span id="adminInvCount">0</span>)</button>
@@ -394,75 +362,33 @@
         <button class="admin-tab" data-tab="orders">Orders (<span id="adminOrdersCount">0</span>)</button>
         <button class="admin-tab" data-tab="settings">Store Settings</button>
       </div>
-
       <div class="admin-content">
-        <!-- TAB 1: UPLOAD / EDIT SHOE -->
         <div class="admin-pane active" id="pane-upload">
           <form id="productForm" class="admin-form">
             <input type="hidden" id="editProductId" />
             <div class="form-grid-2">
-              <div class="form-field">
-                <label for="fName">Shoe Title *</label>
-                <input type="text" id="fName" placeholder="e.g., Air Velocity Pro Runner" required />
-              </div>
-              <div class="form-field">
-                <label for="fSku">SKU / Article Code *</label>
-                <input type="text" id="fSku" placeholder="e.g., STR-RUN-101" required />
-              </div>
+              <div class="form-field"><label for="fName">Shoe Title *</label><input type="text" id="fName" placeholder="e.g., Air Velocity Pro Runner" required /></div>
+              <div class="form-field"><label for="fSku">SKU / Article Code *</label><input type="text" id="fSku" placeholder="e.g., STR-RUN-101" required /></div>
             </div>
-
             <div class="form-grid-3">
-              <div class="form-field">
-                <label for="fCategory">Category</label>
-                <select id="fCategory">
-                  <option value="Joggers">Joggers</option>
-                  <option value="Leather Shoes">Leather Shoes</option>
-                  <option value="Sneakers">Sneakers</option>
-                  <option value="Running">Running</option>
-                  <option value="Lifestyle">Lifestyle</option>
-                </select>
+              <div class="form-field"><label for="fCategory">Category</label>
+                <select id="fCategory"><option value="Joggers">Joggers</option><option value="Leather Shoes">Leather Shoes</option><option value="Sneakers">Sneakers</option><option value="Running">Running</option><option value="Lifestyle">Lifestyle</option></select>
               </div>
-              <div class="form-field">
-                <label for="fGender">Department</label>
-                <select id="fGender">
-                  <option value="Men">Men</option>
-                  <option value="Women">Women</option>
-                  <option value="Unisex">Unisex</option>
-                </select>
+              <div class="form-field"><label for="fGender">Department</label>
+                <select id="fGender"><option value="Men">Men</option><option value="Women">Women</option><option value="Unisex">Unisex</option></select>
               </div>
-              <div class="form-field">
-                <label for="fTag">Badge Tag</label>
-                <select id="fTag">
-                  <option value="Just In">Just In</option>
-                  <option value="Best Seller">Best Seller</option>
-                  <option value="Sale">Sale</option>
-                  <option value="">None</option>
-                </select>
+              <div class="form-field"><label for="fTag">Badge Tag</label>
+                <select id="fTag"><option value="Just In">Just In</option><option value="Best Seller">Best Seller</option><option value="Sale">Sale</option><option value="">None</option></select>
               </div>
             </div>
-
             <div class="form-grid-3">
-              <div class="form-field">
-                <label for="fPricePkr">Selling Price (PKR) *</label>
-                <input type="number" id="fPricePkr" min="100" step="50" placeholder="e.g., 8500" required />
-              </div>
-              <div class="form-field">
-                <label for="fComparePkr">Original Price (PKR, optional)</label>
-                <input type="number" id="fComparePkr" min="0" step="50" placeholder="e.g., 10500" />
-              </div>
-              <div class="form-field">
-                <label for="fStock">Stock Quantity</label>
-                <input type="number" id="fStock" min="0" value="25" />
-              </div>
+              <div class="form-field"><label for="fPricePkr">Selling Price (PKR) *</label><input type="number" id="fPricePkr" min="100" step="50" placeholder="e.g., 8500" required /></div>
+              <div class="form-field"><label for="fComparePkr">Original Price (PKR, optional)</label><input type="number" id="fComparePkr" min="0" step="50" placeholder="e.g., 10500" /></div>
+              <div class="form-field"><label for="fStock">Stock Quantity</label><input type="number" id="fStock" min="0" value="25" /></div>
             </div>
-
             <div class="form-grid-2">
-              <div class="form-field">
-                <label for="fColors">Colors (comma separated)</label>
-                <input type="text" id="fColors" value="Black, White" placeholder="e.g., Triple Black, Wolf Grey, Crimson" />
-              </div>
-              <div class="form-field">
-                <label>Available Sizes (EU)</label>
+              <div class="form-field"><label for="fColors">Colors (comma separated)</label><input type="text" id="fColors" value="Black, White" /></div>
+              <div class="form-field"><label>Available Sizes (EU)</label>
                 <div class="size-checkboxes" id="fSizesGroup">
                   <label><input type="checkbox" value="39" checked /> 39</label>
                   <label><input type="checkbox" value="40" checked /> 40</label>
@@ -474,9 +400,8 @@
                 </div>
               </div>
             </div>
-
             <div class="form-field">
-              <label>Shoe Photos (Upload from Computer OR Paste Image URL)</label>
+              <label>Shoe Photos (Upload OR Paste Image URL)</label>
               <div class="upload-box">
                 <input type="file" id="fImageFiles" accept="image/*" multiple />
                 <p class="upload-hint">Select 1 or more high-res shoe pictures (saved locally in this browser).</p>
@@ -484,20 +409,13 @@
               <input type="url" id="fImageUrl" placeholder="Or paste direct image URL (https://...)" class="mt-8" aria-label="Image URL" />
               <div class="upload-preview-row" id="fImagePreview"></div>
             </div>
-
-            <div class="form-field">
-              <label for="fDescription">Product Description</label>
-              <textarea id="fDescription" rows="3" placeholder="Breathable engineered mesh upper, responsive foam midsole, durable rubber outsole..."></textarea>
-            </div>
-
+            <div class="form-field"><label for="fDescription">Product Description</label><textarea id="fDescription" rows="3" placeholder="Breathable mesh upper, responsive foam midsole..."></textarea></div>
             <div class="form-actions">
               <button type="submit" class="btn btn-dark" id="saveProductBtn">Publish Shoe to Store</button>
               <button type="button" class="btn btn-outline-dark hidden" id="cancelEditBtn">Cancel Edit</button>
             </div>
           </form>
         </div>
-
-        <!-- TAB 2: INVENTORY -->
         <div class="admin-pane" id="pane-inventory">
           <div class="pane-toolbar">
             <p class="muted-text">All synced shoes live on StrideDrift. Add your profit margin across all prices in 1 click:</p>
@@ -509,73 +427,47 @@
           </div>
           <div class="inventory-list" id="adminInventoryList"></div>
         </div>
-
-        <!-- TAB 3: MARKETPLACE CSV TOOLS -->
         <div class="admin-pane" id="pane-marketplace">
           <div class="marketplace-grid">
             <div class="mp-card">
               <span class="mp-badge">AMAZON SELLER CENTRAL</span>
               <h3>Export Amazon Footwear CSV</h3>
-              <p>Downloads a flat-file spreadsheet with Amazon's required columns (<code>item_sku</code>, <code>item_name</code>, <code>brand_name</code>, <code>standard_price</code> in USD, <code>color_name</code>, <code>size_name</code>, bullets, description).</p>
+              <p>Flat-file with Amazon's required columns (<code>item_sku</code>, <code>item_name</code>, <code>standard_price</code> in USD, sizes as variations).</p>
               <button class="btn btn-dark" id="exportAmazonBtn">Download Amazon CSV</button>
             </div>
-
             <div class="mp-card">
               <span class="mp-badge">SHOPIFY STORE</span>
               <h3>Export Shopify Product CSV</h3>
-              <p>Official Shopify product import format with handles, HTML descriptions, vendor, tags, size variants, inventory quantities, and image URLs.</p>
+              <p>Official Shopify import format with handles, variants, inventory and image URLs.</p>
               <button class="btn btn-dark" id="exportShopifyBtn">Download Shopify CSV</button>
             </div>
-
             <div class="mp-card">
               <span class="mp-badge">DARAZ SELLER CENTER</span>
               <h3>Export Daraz Pakistan CSV</h3>
-              <p>Formatted with PKR prices, local sizes, package weights, and seller SKU structure ready for Daraz bulk upload.</p>
+              <p>PKR prices, local sizes and seller SKU structure ready for Daraz bulk upload.</p>
               <button class="btn btn-dark" id="exportDarazBtn">Download Daraz CSV</button>
             </div>
-
             <div class="mp-card mp-card-import">
               <span class="mp-badge">BULK IMPORT</span>
               <h3>Import Shoes from CSV</h3>
-              <p>Upload any CSV with columns: <code>title, sku, category, gender, price_pkr, colors, sizes, image_url, description</code>.</p>
+              <p>Columns: <code>title, sku, category, gender, price_pkr, colors, sizes, image_url, description</code>.</p>
               <input type="file" id="csvImportInput" accept=".csv" />
               <p class="upload-hint" id="csvImportStatus"></p>
             </div>
           </div>
         </div>
-
-        <!-- TAB 4: ORDERS -->
-        <div class="admin-pane" id="pane-orders">
-          <div id="adminOrdersList"></div>
-        </div>
-
-        <!-- TAB 5: STORE SETTINGS -->
+        <div class="admin-pane" id="pane-orders"><div id="adminOrdersList"></div></div>
         <div class="admin-pane" id="pane-settings">
           <form id="settingsForm" class="admin-form">
             <div class="form-grid-2">
-              <div class="form-field">
-                <label for="sBrandName">Your Store / Brand Name</label>
-                <input type="text" id="sBrandName" value="StrideDrift" />
-              </div>
-              <div class="form-field">
-                <label for="sWhatsapp">WhatsApp Order Number (with country code)</label>
-                <input type="text" id="sWhatsapp" value="923000000000" placeholder="923001234567" />
-              </div>
+              <div class="form-field"><label for="sBrandName">Your Store / Brand Name</label><input type="text" id="sBrandName" value="StrideDrift" /></div>
+              <div class="form-field"><label for="sWhatsapp">WhatsApp Order Number (with country code)</label><input type="text" id="sWhatsapp" value="923000000000" placeholder="923001234567" /></div>
             </div>
             <div class="form-grid-2">
-              <div class="form-field">
-                <label for="sHeroHeadline">Hero Banner Headline</label>
-                <input type="text" id="sHeroHeadline" value="ENGINEERED FOR EVERY STEP." />
-              </div>
-              <div class="form-field">
-                <label for="sUsdRate">PKR per 1 USD (for Amazon Export &amp; USD View)</label>
-                <input type="number" id="sUsdRate" value="278" min="1" />
-              </div>
+              <div class="form-field"><label for="sHeroHeadline">Hero Headline</label><input type="text" id="sHeroHeadline" value="FIND YOUR GREATNESS" /></div>
+              <div class="form-field"><label for="sUsdRate">PKR per 1 USD (Amazon Export &amp; USD View)</label><input type="number" id="sUsdRate" value="278" min="1" /></div>
             </div>
-            <div class="form-field">
-              <label for="sHeroSubcopy">Hero Subtitle</label>
-              <input type="text" id="sHeroSubcopy" value="Imported athletic joggers, genuine buff leather shoes, and everyday street sneakers — delivered nationwide with Cash on Delivery." />
-            </div>
+            <div class="form-field"><label for="sHeroSubcopy">Hero Subtitle</label><input type="text" id="sHeroSubcopy" value="Imported athletic joggers, genuine buff leather formals and everyday street sneakers — delivered nationwide with Cash on Delivery." /></div>
             <button type="submit" class="btn btn-dark">Save Store Settings</button>
           </form>
         </div>
@@ -583,7 +475,7 @@
     </div>
   </div>
 
-  <!-- Launch Guide Modal -->
+  <!-- Launch Guide (Ctrl+Shift+G) -->
   <div class="modal-backdrop hidden" id="guideModalBackdrop" role="dialog" aria-modal="true" aria-label="Online Shoe Business Launch Guide">
     <div class="modal-dialog guide-modal">
       <div class="admin-topbar">
@@ -594,44 +486,20 @@
         <button class="modal-close static-close" id="closeGuideModal" aria-label="Close">&times;</button>
       </div>
       <div class="guide-body">
-        <div class="guide-step">
-          <span class="step-num">01</span>
-          <div>
-            <h4>Dost ke Sath Deal &amp; Pictures Finalize Karein</h4>
-            <p>Apne dost se written/clear agreement kar lein (wholesale price, available sizes, aur pictures use karne ki ijazat). Har shoe ki 3–4 saaf photos lein (side view, front, top, sole) aur unhe aik folder mein SKU name se save karein.</p>
-          </div>
-        </div>
-        <div class="guide-step">
-          <span class="step-num">02</span>
-          <div>
-            <h4>Kaam 1: Apni Nike-Style Website Customize &amp; Live Karein</h4>
-            <p>Is website mein <strong>Seller Admin &rarr; Store Settings</strong> par ja kar apna Brand Name aur WhatsApp number dalein. Phir <strong>+ Upload Shoe</strong> se apne dost ke shoes upload karein. Live karne ke liye is folder ko <strong>Netlify Drop</strong> ya <strong>Vercel</strong> par free host kar sakte hain, aur apna <code>.com</code> / <code>.pk</code> domain connect kar lein.</p>
-          </div>
-        </div>
-        <div class="guide-step">
-          <span class="step-num">03</span>
-          <div>
-            <h4>Kaam 2: Amazon / Daraz / Shopify Par Store Banayein</h4>
-            <p><strong>Seller Admin &rarr; Amazon / Shopify CSV</strong> tab se aik click mein apna catalog download karein. Amazon ke liye main photo pure white background (<code>#FFFFFF</code>, min 1000&times;1000px) par honi chahiye, aur GTIN exemption ya brand approval lena hota hai. Pakistan mein foran sales ke liye <strong>Daraz Seller Center</strong> + Instagram/TikTok ads se start karna sabse tez hai.</p>
-          </div>
-        </div>
-        <div class="guide-step">
-          <span class="step-num">04</span>
-          <div>
-            <h4>Orders, Packaging &amp; Cash on Delivery</h4>
-            <p>Pakistan mein TCS, Leopards, Trax, ya PostEx ka COD account kholein. Jab customer is website ya WhatsApp par order kare, dost se shoe pick karein, quality check karein, aur dispatch kar dein.</p>
-          </div>
-        </div>
+        <div class="guide-step"><span class="step-num">01</span><div><h4>Dost ke Sath Deal &amp; Pictures Finalize Karein</h4><p>Written agreement (wholesale price, sizes, photo permission). Har shoe ki 3–4 saaf photos lein aur SKU name se save karein.</p></div></div>
+        <div class="guide-step"><span class="step-num">02</span><div><h4>Kaam 1: Website Customize &amp; Live Karein</h4><p>Seller Admin (Ctrl+Shift+A) &rarr; Store Settings mein brand name aur WhatsApp number dalein, phir shoes upload karein aur folder ko Netlify/Vercel par host karein.</p></div></div>
+        <div class="guide-step"><span class="step-num">03</span><div><h4>Kaam 2: Amazon / Daraz / Shopify</h4><p>Admin &rarr; CSV tab se catalog download karein. Amazon photos pure white background par hon, Daraz Pakistan mein sabse tez sales deta hai.</p></div></div>
+        <div class="guide-step"><span class="step-num">04</span><div><h4>Orders, Packaging &amp; COD</h4><p>TCS / Leopards / PostEx ka COD account kholein, order confirm karke quality check ke sath dispatch karein.</p></div></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="catalog-data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/hero.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

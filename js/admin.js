@@ -1,10 +1,13 @@
 /* StrideDrift — Seller Admin: upload/edit shoes, inventory, bulk markup,
-   Amazon/Shopify/Daraz CSV export, CSV import, orders, settings, guide modal. */
+   Amazon/Shopify/Daraz CSV export, CSV import, orders, settings.
+   Storefront has no admin links: open with Ctrl+Shift+A (bound in app.js). */
 
 window.SD_ADMIN = (() => {
   'use strict';
   const S = window.SD;
   const $ = (id) => document.getElementById(id);
+  // Safe binding: skips elements removed from the storefront UI.
+  const on = (id, evt, fn) => { const el = $(id); if (el) el.addEventListener(evt, fn); };
   let pendingImages = [];
   let onCatalogChange = () => {};
 
@@ -18,10 +21,6 @@ window.SD_ADMIN = (() => {
   function closeAdmin() {
     $('adminModalBackdrop').classList.add('hidden');
     document.body.style.overflow = '';
-  }
-  function openGuide() {
-    $('guideModalBackdrop').classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
   }
   function closeGuide() {
     $('guideModalBackdrop').classList.add('hidden');
@@ -108,8 +107,7 @@ window.SD_ADMIN = (() => {
     const editId = $('editProductId').value;
     const product = {
       id: editId || 'up-' + Date.now(),
-      sku,
-      name,
+      sku, name,
       category: $('fCategory').value,
       gender: $('fGender').value,
       tag: $('fTag').value,
@@ -117,8 +115,7 @@ window.SD_ADMIN = (() => {
       comparePkr: Number($('fComparePkr').value) || 0,
       stock: Number($('fStock').value) || 0,
       colors: $('fColors').value.split(',').map((c) => c.trim()).filter(Boolean),
-      sizes,
-      images,
+      sizes, images,
       description: $('fDescription').value.trim(),
       createdAt: editId ? undefined : Date.now()
     };
@@ -302,20 +299,11 @@ window.SD_ADMIN = (() => {
 
   // ---------- events ----------
   function bindEvents() {
-    $('topAdminBtn').addEventListener('click', openAdmin);
-    $('openAdminHeaderBtn').addEventListener('click', openAdmin);
-    $('heroUploadBtn').addEventListener('click', openAdmin);
-    $('bannerAdminBtn').addEventListener('click', openAdmin);
-    $('footerUploadBtn').addEventListener('click', openAdmin);
-    $('bannerExportBtn').addEventListener('click', exportAmazon);
-    $('footerCsvBtn').addEventListener('click', () => { openAdmin(); switchTab('marketplace'); });
-    $('footerGuideBtn').addEventListener('click', openGuide);
-    $('openGuideModalBtn').addEventListener('click', openGuide);
-    $('closeAdminModal').addEventListener('click', closeAdmin);
+    on('closeAdminModal', 'click', closeAdmin);
     $('adminModalBackdrop').addEventListener('click', (e) => {
       if (e.target.id === 'adminModalBackdrop') closeAdmin();
     });
-    $('closeGuideModal').addEventListener('click', closeGuide);
+    on('closeGuideModal', 'click', closeGuide);
     $('guideModalBackdrop').addEventListener('click', (e) => {
       if (e.target.id === 'guideModalBackdrop') closeGuide();
     });
@@ -324,8 +312,8 @@ window.SD_ADMIN = (() => {
       b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
     $('productForm').addEventListener('submit', submitProduct);
-    $('cancelEditBtn').addEventListener('click', resetForm);
-    $('fImageFiles').addEventListener('change', (e) => handleFiles(e.target.files));
+    on('cancelEditBtn', 'click', resetForm);
+    on('fImageFiles', 'change', (e) => handleFiles(e.target.files));
 
     $('adminInventoryList').addEventListener('click', (e) => {
       const edit = e.target.closest('[data-edit-id]');
@@ -343,7 +331,7 @@ window.SD_ADMIN = (() => {
       }
     });
 
-    $('applyBulkMarkupBtn').addEventListener('click', () => {
+    on('applyBulkMarkupBtn', 'click', () => {
       const amount = Number($('bulkMarkupInput').value);
       if (!amount || amount <= 0) { S.toast('Enter a markup amount first.'); return; }
       S.applyBulkMarkup(Math.round(amount));
@@ -351,7 +339,7 @@ window.SD_ADMIN = (() => {
       renderInventory();
       S.toast(`Added Rs. ${amount.toLocaleString('en-PK')} to every price.`);
     });
-    $('resetDemoBtn').addEventListener('click', () => {
+    on('resetDemoBtn', 'click', () => {
       if (!window.confirm('Reset all prices and remove uploaded shoes?')) return;
       S.resetCatalog();
       onCatalogChange();
@@ -359,10 +347,10 @@ window.SD_ADMIN = (() => {
       S.toast('Catalog reset to original prices.');
     });
 
-    $('exportAmazonBtn').addEventListener('click', exportAmazon);
-    $('exportShopifyBtn').addEventListener('click', exportShopify);
-    $('exportDarazBtn').addEventListener('click', exportDaraz);
-    $('csvImportInput').addEventListener('change', (e) => {
+    on('exportAmazonBtn', 'click', exportAmazon);
+    on('exportShopifyBtn', 'click', exportShopify);
+    on('exportDarazBtn', 'click', exportDaraz);
+    on('csvImportInput', 'change', (e) => {
       if (e.target.files[0]) importCsv(e.target.files[0]);
       e.target.value = '';
     });
