@@ -1,176 +1,31 @@
-/**
- * Hero slider with inline poster SVGs.
- * Attempts to fetch each poster SVG; if that fails or is blocked,
- * it builds an identical inline <svg> element with the webp image.
- * The inline SVG is positioned above all backdrop/overlay layers.
- */
-
-const SLIDE_COUNT = 5;
-const SLIDE_INTERVAL = 3000; // 3 seconds
-const posters = [
-  {
-    id: 1,
-    viewBox: '0 0 1280 1920',
-    url: 'https://codeaibc.commandercity.org/uploads/109/13bc4464cb686a149509.webp'
-  },
-  {
-    id: 2,
-    viewBox: '0 0 1280 1920',
-    url: 'https://codeaibc.commandercity.org/uploads/109/e18f7c7bc4b076dc90d0.webp'
-  },
-  {
-    id: 3,
-    viewBox: '0 0 1280 1920',
-    url: 'https://codeaibc.commandercity.org/uploads/109/432ead09fb6332b5e8c3.webp'
-  },
-  {
-    id: 4,
-    viewBox: '0 0 1280 1808',
-    url: 'https://codeaibc.commandercity.org/uploads/109/a304502ec8f4c24cdf18.webp'
-  },
-  {
-    id: 5,
-    viewBox: '0 0 1200 1776',
-    url: 'https://codeaibc.commandercity.org/uploads/109/79a252442aecf18cdaab.webp'
-  }
-];
-
-/**
- * Builds an inline <svg> element that mimics the structure
- * of the original poster file. This is used when the fetch
- * of the external .svg fails (or is blocked by CSP).
- */
-function buildInlinePoster(poster) {
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('xmlns', NS);
-  svg.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-  svg.setAttribute('viewBox', poster.viewBox);
-  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  svg.setAttribute('width', '100%');
-  svg.setAttribute('height', '100%');
-  svg.setAttribute('class', 'ps-poster');
-  svg.setAttribute('data-poster-src', `assets/poster-${poster.id}.svg`);
-  svg.style.cssText =
-    'position:relative;z-index:10;opacity:1;width:100%;height:100%;display:block';
-  const img = document.createElementNS(NS, 'image');
-  img.setAttribute('width', poster.viewBox.split(' ')[2]);
-  img.setAttribute('height', poster.viewBox.split(' ')[3]);
-  img.setAttribute('href', poster.url);
-  img.setAttribute('xlink:href', poster.url);
-  img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  svg.appendChild(img);
-  return svg;
-}
-
-/**
- * Loads an SVG from a given URL as text, parses it,
- * and returns an inline <svg> element.
- * On error it returns the result of buildInlinePoster.
- */
-async function loadPoster(url, poster) {
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const text = await res.text();
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(text, 'image/svg+xml');
-    const svg = doc.documentElement;
-    // Ensure it has the required attributes and styling
-    svg.setAttribute('class', 'ps-poster');
-    svg.setAttribute('data-poster-src', url);
-    svg.style.cssText =
-      'position:relative;z-index:10;opacity:1;width:100%;height:100%;display:block';
-    return svg;
-  } catch (e) {
-    console.warn(`Failed to load poster ${url}:`, e);
-    return buildInlinePoster(poster);
-  }
-}
-
-/**
- * Mounts a poster into a slide element.
- * The slide is expected to contain an empty <div class="slide-content">.
- */
-async function mountPoster(slide, posterIdx) {
-  const poster = posters[posterIdx];
-  const container = slide.querySelector('.slide-content');
-  if (!container) return;
-  // Remove any existing poster (placeholder or previous)
-  container.innerHTML = '';
-  const svg = await loadPoster(`assets/poster-${poster.id}.svg`, poster);
-  container.appendChild(svg);
-}
-
-/**
- * Slider logic: creates slides, handles navigation, autoplay, swipe.
- */
-document.addEventListener('DOMContentLoaded', async () => {
-  const slider = document.querySelector('.hero-slider');
-  if (!slider) return;
-
-  // Create slides
-  for (let i = 0; i < SLIDE_COUNT; i++) {
-    const slide = document.createElement('div');
-    slide.className = `slide${i === 0 ? ' active' : ''}`;
-    slide.dataset.index = i;
-    slide.innerHTML = `
-      <div class="slide-content"></div>
-      <div class="slide-caption">Caption ${i + 1}</div>
-    `;
-    slider.appendChild(slide);
-    await mountPoster(slide, i);
-  }
-
-  let currentIndex = 0;
-  let timer = setInterval(nextSlide, SLIDE_INTERVAL);
-
-  function nextSlide() {
-    const slides = slider.querySelectorAll('.slide');
-    slides[currentIndex].classList.remove('active');
-    currentIndex = (currentIndex + 1) % SLIDE_COUNT;
-    slides[currentIndex].classList.add('active');
-  }
-
-  // Arrow navigation
-  const arrows = slider.querySelectorAll('.arrow');
-  arrows.forEach((arrow, idx) => {
-    arrow.addEventListener('click', () => {
-      clearInterval(timer);
-      if (idx === 0) {
-        // Prev
-        slides[currentIndex].classList.remove('active');
-        currentIndex = (currentIndex - 1 + SLIDE_COUNT) % SLIDE_COUNT;
-      } else {
-        // Next
-        slides[currentIndex].classList.remove('active');
-        currentIndex = (currentIndex + 1) % SLIDE_COUNT;
-      }
-      slides[currentIndex].classList.add('active');
-      timer = setInterval(nextSlide, SLIDE_INTERVAL);
-    });
-  });
-
-  // Swipe handling (mobile)
-  let startX = 0;
-  slider.addEventListener('touchstart', e => {
-    startX = e.touches[0].clientX;
-  });
-  slider.addEventListener('touchend', e => {
-    const deltaX = e.changedTouches[0].clientX - startX;
-    if (Math.abs(deltaX) > 50) {
-      clearInterval(timer);
-      if (deltaX > 0) {
-        // Swipe right -> previous
-        slides[currentIndex].classList.remove('active');
-        currentIndex = (currentIndex - 1 + SLIDE_COUNT) % SLIDE_COUNT;
-      } else {
-        // Swipe left -> next
-        slides[currentIndex].classList.remove('active');
-        currentIndex = (currentIndex + 1) % SLIDE_COUNT;
-      }
-      slides[currentIndex].classList.add('active');
-      timer = setInterval(nextSlide, SLIDE_INTERVAL);
-    }
-  });
-});
+/* StrideDrift hero shoe (front of stripes) + Featured poster slider.
+   Posters: fetch webp -> base64 data URI -> self-contained SVG string ->
+   Blob URL (image/svg+xml) as slide <img> src. Fallback: plain webp img. */
+window.SD_HERO=(()=>{'use strict';const $=id=>document.getElementById(id);
+const STATES=[{color:'var(--c-teal)',id:'sd-102',img:'https://codeaibc.commandercity.org/uploads/109/fce557d31084cae96f2d.png'},{color:'var(--c-orange)',id:'sd-120',img:'https://codeaibc.commandercity.org/uploads/109/f88dc13b8610cf0bf88d.png'},{color:'var(--c-pink)',id:'sd-118',img:'https://codeaibc.commandercity.org/uploads/109/08e5c67a52ef9a5fd978.png'},{color:'var(--c-green)',id:'sd-119',img:'https://codeaibc.commandercity.org/uploads/109/ef5080377448a0150c95.png'}];
+let cur=0,timer=null,swapping=false;
+function productFor(s){try{return window.SD.state.products.find(p=>p.id===s.id)||null}catch(e){return null}}
+function apply(index,animate){const st=STATES[index];if(!st)return;cur=index;const hero=$('hero'),img=$('heroShoeImg');if(!hero||!img)return;hero.style.setProperty('--hero-bg',st.color);const p=productFor(st);
+const swap=()=>{img.onerror=()=>{img.onerror=null;img.style.display='none'};img.style.display='';img.style.opacity='1';img.style.position='relative';img.style.zIndex='30';img.src=st.img;img.alt=p?p.name:'Featured StrideDrift shoe';img.classList.remove('is-out');img.classList.add('is-in');setTimeout(()=>img.classList.remove('is-in'),650);swapping=false};
+if(animate&&!swapping){swapping=true;img.classList.add('is-out');setTimeout(swap,430)}else if(!swapping){swap()}
+if(p){const n=$('heroShoeName'),pr=$('heroShoePrice');if(n)n.textContent=p.name;if(pr)pr.textContent=window.SD.formatPrice?window.SD.formatPrice(p.pricePkr):('Rs. '+Number(p.pricePkr).toLocaleString())}
+document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===index));
+const ob=document.querySelector('.hero-order-btn');if(ob)ob.dataset.openId=st.id;}
+function restart(){clearInterval(timer);timer=setInterval(()=>apply((cur+1)%STATES.length,true),2600)}
+function initHero(){if(!$('heroShoeImg'))return;apply(0,false);restart();document.querySelectorAll('.hero-dot').forEach((d,i)=>d.addEventListener('click',()=>{apply(i,true);restart()}));}
+/* ---- Featured poster slider ---- */
+const UP='https://codeaibc.commandercity.org/uploads/109/';
+const POSTERS=[{cap:'MSD3 Brand New Berlin',q:'MSD3',w:1280,h:1920,url:UP+'13bc4464cb686a149509.webp'},{cap:'Flash Tan Deluxe',q:'Flash Tan',w:1280,h:1920,url:UP+'e18f7c7bc4b076dc90d0.webp'},{cap:'White JK2319',q:'JK2319',w:1280,h:1920,url:UP+'432ead09fb6332b5e8c3.webp'},{cap:'Clark Mustard Buff Leather',q:'Clark Mustard',w:1280,h:1808,url:UP+'a304502ec8f4c24cdf18.webp'},{cap:'1997 Grey Imported',q:'1997 Grey',w:1200,h:1776,url:UP+'79a252442aecf18cdaab.webp'}];
+async function posterSrc(p,img){try{const r=await fetch(p.url,{mode:'cors'});if(!r.ok)throw new Error(r.status);const b=await r.blob();const data=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b)});const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+p.w+' '+p.h+'" preserveAspectRatio="xMidYMid meet"><image href="'+data+'" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet"/></svg>';img.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))}catch(e){img.src=p.url}}
+function initPosters(){const track=$('psTrack')||document.querySelector('.poster-slider .ps-track');if(!track||track.dataset.built)return;track.dataset.built='1';track.innerHTML='';const dotsBox=$('psDots')||document.querySelector('.ps-dots');if(dotsBox)dotsBox.innerHTML='';const cap=$('psCaption')||document.querySelector('.ps-caption');let idx=0,t=null;
+POSTERS.forEach((p,i)=>{const s=document.createElement('div');s.className='ps-slide';s.setAttribute('role','button');s.setAttribute('aria-label',p.cap);const img=document.createElement('img');img.className='ps-poster';img.alt=p.cap;img.src=p.url;img.style.cssText='position:relative;z-index:10;opacity:1;filter:none;width:100%;height:100%;object-fit:contain;object-position:center;display:block;pointer-events:none;background:transparent';s.appendChild(img);posterSrc(p,img);s.addEventListener('click',()=>{const inp=$('searchInput');if(inp){inp.value=p.q;inp.dispatchEvent(new Event('input',{bubbles:true}))}const cat=document.getElementById('catalog')||document.querySelector('.catalog-section');if(cat)cat.scrollIntoView({behavior:'smooth'})});track.appendChild(s);
+if(dotsBox){const d=document.createElement('button');d.className='ps-dot';d.setAttribute('aria-label','Poster '+(i+1));d.addEventListener('click',e=>{e.stopPropagation();go(i);restartP()});dotsBox.appendChild(d)}});
+function go(i){idx=(i+POSTERS.length)%POSTERS.length;track.style.transform='translateX(-'+(idx*100)+'%)';if(cap)cap.textContent=POSTERS[idx].cap;if(dotsBox)[...dotsBox.children].forEach((d,j)=>d.classList.toggle('active',j===idx))}
+function restartP(){clearInterval(t);t=setInterval(()=>go(idx+1),3000)}
+const prev=$('psPrev')||document.querySelector('.ps-prev'),next=$('psNext')||document.querySelector('.ps-next');
+if(prev)prev.addEventListener('click',e=>{e.stopPropagation();go(idx-1);restartP()});
+if(next)next.addEventListener('click',e=>{e.stopPropagation();go(idx+1);restartP()});
+go(0);restartP();}
+function init(){initHero();initPosters()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+return{init,goTo:i=>{apply(i,true);restart()},next:()=>{apply((cur+1)%STATES.length,true);restart()},currentId:()=>STATES[cur].id};})();
